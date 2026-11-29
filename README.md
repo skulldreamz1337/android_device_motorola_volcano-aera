@@ -5,7 +5,7 @@
 - Recovery lives in the **recovery ramdisk of vendor_boot** (no recovery partition).
 - Based on stock firmware W3WCS36.20-55-4-3.
 
-## Not in git (copy from the stock firmware)
+## Stock files in this tree (from W3WCS36.20-55-4-3)
 - `prebuilt/kernel` : kernel from stock boot.img (LZ4)
 - `prebuilt/dtb/volcano.dtb` : dtb from stock vendor_boot.img (DT table)
 - `recovery/root/vendor/lib/modules/1.1/*.ko` : touch modules from vendor_dlkm
