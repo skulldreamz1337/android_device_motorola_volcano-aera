@@ -51,7 +51,7 @@ BOARD_KERNEL_IMAGE_NAME := kernel
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
-BOARD_RAMDISK_USE_LZ4 := true
+BOARD_RAMDISK_USE_LZ4 := false
 
 # Recovery lives in vendor_boot (no recovery partition on volcano).
 # The build makes the recovery ramdisk; we then repack the STOCK vendor_boot
