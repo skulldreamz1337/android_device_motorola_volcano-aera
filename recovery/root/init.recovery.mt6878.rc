@@ -48,7 +48,7 @@ service vendor.gatekeeper-default /vendor/bin/hw/android.hardware.gatekeeper-ser
 on fs
     mkdir /mnt/vendor 0755 root root
     mkdir /mnt/vendor/persist 0771 root root
-    mkdir /mnt/vendor/persist/mcRegistry 0771 root root
+    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist ro nosuid nodev noatime
     start mobicore
 
 on property:ro.vendor.trustonic.ready=true
