@@ -5,11 +5,11 @@ TARGET_SCREEN_WIDTH := 1080
 AERA_THEME := portrait_hdpi
 # Start at 60 Hz for the first boot; raise to 120 once everything works.
 AERA_FRAMERATE := 60
-# MediaTek LED class backlight. max-brightness 0x7ff (2047) from the base dtb.
+# MediaTek LED class backlight. Real max_brightness is 16000 (checked on the phone; the dtb value 2047 was wrong).
 # Verify on first boot: cat /sys/class/leds/lcd-backlight/max_brightness
 AERA_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
-AERA_MAX_BRIGHTNESS := 2047
-AERA_DEFAULT_BRIGHTNESS := 1024
+AERA_MAX_BRIGHTNESS := 16000
+AERA_DEFAULT_BRIGHTNESS := 8000
 AERA_STATUS_ICONS_ALIGN := center
 # CPU temperature sensor: set after first boot (thermal zones need root to list).
 
