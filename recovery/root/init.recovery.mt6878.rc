@@ -23,7 +23,7 @@ on post-fs
     symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
 
 # --- AERA: MediaTek Trustonic TEE bring-up for FBE decryption ---
-service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/031c0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/05080000000000000000000000000000.drbin -r /vendor/app/mcRegistry/05120000000000000000000000000001.drbin -r /vendor/app/mcRegistry/06090000000000000000000000000000.drbin -r /vendor/app/mcRegistry/07150000000000000000000000000000.drbin -r /vendor/app/mcRegistry/07170000000000000000000000000000.drbin -r /vendor/app/mcRegistry/07210000000000000000000000000000.drbin -r /vendor/app/mcRegistry/08050000000000000000000000003419.drbin -r /vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin -r /vendor/app/mcRegistry/5020170115e016302017012521300000.drbin -r /vendor/app/mcRegistry/6b3f5fa0f8cf55a7be2582587d62d63a.drbin
+service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry -r /vendor/app/mcRegistry/06090000000000000000000000000000.drbin -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/05120000000000000000000000000001.drbin -r /vendor/app/mcRegistry/031c0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin -r /vendor/app/mcRegistry/6b3f5fa0f8cf55a7be2582587d62d63a.drbin -r /vendor/app/mcRegistry/5020170115e016302017012521300000.drbin -r /vendor/app/mcRegistry/07210000000000000000000000000000.drbin
     class main
     user root
     group root system
@@ -48,14 +48,30 @@ service vendor.gatekeeper-default /vendor/bin/hw/android.hardware.gatekeeper-ser
 on fs
     mkdir /mnt/vendor 0755 root root
     mkdir /mnt/vendor/persist 0771 root root
-    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist ro nosuid nodev noatime
+    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist nosuid nodev noatime noauto_da_alloc,commit=1,nodelalloc
+    mkdir /mnt/vendor/tzapp 0755 root root
+    mount ext4 /dev/block/by-name/tzapp${ro.boot.slot_suffix} /mnt/vendor/tzapp ro nosuid nodev noatime
+    start mtk_storageproxyd
     start mobicore
 
 on property:ro.vendor.trustonic.ready=true
     start tee-1-1
     start vendor.keymint-trustonic
     start vendor.gatekeeper-default
+    start vendor.mot.rpmb-hal-aidl
 
 on fs
     setprop sys.usb.config adb
     start adbd
+
+# --- AERA: RPMB bridge for Trustonic secure storage (STH2) ---
+service mtk_storageproxyd /vendor/bin/mtk_storageproxyd -d /dev/trusty-ipc-dev1 -r /dev/0:0:0:49476
+    user root
+    group root system
+    seclabel u:r:recovery:s0
+    disabled
+
+service vendor.mot.rpmb-hal-aidl /vendor/bin/hw/motorola.hardware.rpmb-service
+    user root
+    seclabel u:r:recovery:s0
+    disabled

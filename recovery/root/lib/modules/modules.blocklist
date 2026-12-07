@@ -1,0 +1,2 @@
+blocklist rpmb-mtk.ko
+blocklist mtk-mmc.ko
