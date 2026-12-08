@@ -29,7 +29,7 @@ AERA_INTERNAL_STORAGE_PATH := "/data/media/0"
 
 # Touch: Goodix modules bundled in recovery/root/vendor/lib/modules/1.1
 # (with their own modules.dep), in dependency order.
-AERA_LOAD_VENDOR_MODULES := "sensors_class.ko mmi_relay.ko mmi_info.ko touchscreen_u_mmi.ko goodix_brl_u_mmi.ko goodix_gt96x_u_mmi.ko"
+AERA_LOAD_VENDOR_MODULES := "sensors_class.ko mmi_relay.ko mmi_info.ko touchscreen_u_mmi.ko goodix_brl_u_mmi.ko goodix_gt96x_u_mmi.ko aw86927.ko"
 AERA_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # USB (our own init.recovery.usb.rc, MediaTek controller 11201000.usb0)
