@@ -55,7 +55,6 @@ on fs
     start mobicore
 
 on property:ro.vendor.trustonic.ready=true
-    start tee-1-1
     start vendor.keymint-trustonic
     start vendor.gatekeeper-default
     start vendor.mot.rpmb-hal-aidl
