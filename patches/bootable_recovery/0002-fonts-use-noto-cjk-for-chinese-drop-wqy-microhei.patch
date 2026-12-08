@@ -1,0 +1,13 @@
+diff --git a/aeraui/localization/fonts/aera_fallback.cpp b/aeraui/localization/fonts/aera_fallback.cpp
+index f59c9b3..7a5b100 100644
+--- a/aeraui/localization/fonts/aera_fallback.cpp
++++ b/aeraui/localization/fonts/aera_fallback.cpp
+@@ -53,7 +53,7 @@ constexpr std::array<const char *, static_cast<size_t>(Script::kCount)>
+         AERA_FONT_ROOT "/NotoSansBengaliUI-VF.ttf",
+         AERA_FONT_ROOT "/NotoSansThaiUI-Regular.ttf",
+         AERA_FONT_ROOT "/NotoSansCJKjp-Regular.ttf",
+-        AERA_FONT_ROOT "/wqy-microhei.ttf",
++        AERA_FONT_ROOT "/NotoSansCJKjp-Regular.ttf",
+     };
+ 
+ struct FontSize {
